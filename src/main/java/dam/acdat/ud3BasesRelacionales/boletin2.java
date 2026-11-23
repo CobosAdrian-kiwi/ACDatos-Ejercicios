@@ -33,7 +33,7 @@ public class boletin2 {
                 while (rs.next()){
                     Integer id = rs.getInt("id_libro");
                     String titulo = rs.getString("titulo");
-                    Long isbn = rs.getLong("isbn");
+                    String isbn = rs.getString("isbn");
                     Integer anioPublicacion = rs.getInt("anio_publicacion");
                     Integer ejemplares = rs.getInt("ejemplares_totales");
                     Integer disponibles = rs.getInt("ejemplares_disponibles");

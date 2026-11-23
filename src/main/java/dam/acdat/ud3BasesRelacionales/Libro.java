@@ -3,13 +3,13 @@ package dam.acdat.ud3BasesRelacionales;
 public class Libro {
     private int id;
     private String titulo;
-    private Long isbn;
+    private String isbn;
     private Integer anioPublicacion;
     private Integer ejemplares;
     private Integer disponibles;
     private Integer editorial;
 
-    public Libro(int id, String titulo, Long isbn, Integer anioPublicacion, Integer ejemplares, Integer disponibles, Integer editorial) {
+    public Libro(int id, String titulo, String isbn, Integer anioPublicacion, Integer ejemplares, Integer disponibles, Integer editorial) {
         this.id = id;
         this.titulo = titulo;
         this.isbn = isbn;
@@ -17,6 +17,14 @@ public class Libro {
         this.ejemplares = ejemplares;
         this.disponibles = disponibles;
         this.editorial = editorial;
+    }
+
+    public Libro(int id, String titulo, String isbn, int anioPublicacion, int disponibles) {
+        this.id = id;
+        this.titulo = titulo;
+        this.isbn = isbn;
+        this.anioPublicacion = anioPublicacion;
+        this.disponibles = disponibles;
     }
 
     public int getId() {
@@ -51,11 +59,11 @@ public class Libro {
         this.disponibles = disponibles;
     }
 
-    public Long getIsbn() {
+    public String getIsbn() {
         return isbn;
     }
 
-    public void setIsbn(Long isbn) {
+    public void setIsbn(String isbn) {
         this.isbn = isbn;
     }
 
