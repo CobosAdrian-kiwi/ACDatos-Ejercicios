@@ -109,7 +109,7 @@ public class boletin5 {
                     } else {
                         for (Socio s : socios) {
                             System.out.println(s.getId() + " - " + s.getNombre() + " " + s.getApellidos()
-                                    + " | " + s.getEmail() + " | " + (s.isActivo() ? "Activo" : "De baja"));
+                                    + " | " + s.getEmail() + " | " + (s.isActivo() ? "Activo" : "Inactivo"));
                         }
                     }
                 }
@@ -160,18 +160,14 @@ class BibliotecaDAO {
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
-            while(rs.next()){
+            while (rs.next()) {
                 int id = rs.getInt("id_libro");
                 String titulo = rs.getString("titulo");
                 String isbn = rs.getString("isbn");
-                int anio_publicacion = rs.getInt("anio_publicacion");
+                int anioPublicacion = rs.getInt("anio_publicacion");
                 int disponibles = rs.getInt("ejemplares_disponibles");
 
-                Libro libro = new Libro(id, titulo, isbn, anio_publicacion, disponibles);
-                libros.add(libro);
-            }
-            for (Libro libro : libros) {
-                System.out.println(libro.toString());
+                libros.add(new Libro(id, titulo, isbn, anioPublicacion, disponibles));
             }
 
         } catch (SQLException e) {
@@ -237,7 +233,7 @@ class BibliotecaDAO {
             }
 
             if (lineasLibros.isEmpty()) {
-                System.out.println("La editorial con ID " + idEditorial + " no tiene libros (o no existe).");
+                System.out.println("La editorial con ID " + idEditorial + " no tiene libros asociados.");
             } else {
                 System.out.println("Editorial: " + nombreEditorial);
                 for (String linea : lineasLibros) {
@@ -270,9 +266,7 @@ class BibliotecaDAO {
             if (filas > 0) {
                 try (ResultSet claves = ps.getGeneratedKeys()) {
                     if (claves.next()) {
-                        int idGenerado = claves.getInt(1);
-                        libro.setId(idGenerado);   // ajusta al nombre real del setter en tu clase Libro
-                        System.out.println("Libro registrado con ID: " + idGenerado);
+                        System.out.println("Libro registrado con ID: " + claves.getInt(1));
                     }
                 }
             }
@@ -284,7 +278,6 @@ class BibliotecaDAO {
             } else {
                 System.out.println("Error SQL al insertar el libro: " + e.getMessage());
             }
-            System.out.println("Error SQL al insertar el libro: " + e.getMessage());
         }
     }
 
@@ -316,8 +309,8 @@ class BibliotecaDAO {
                 System.out.println("Nuevo total de ejemplares: " + nuevosTotales);
 
                 if (nuevosTotales < prestados) {
-                    System.out.println("Error: no puedes poner menos ejemplares (" + nuevosTotales
-                            + ") que los que están prestados (" + prestados + ").");
+                    System.out.println("Error: no se puede establecer un total (" + nuevosTotales
+                            + ") inferior a los ejemplares prestados (" + prestados + ").");
                     return;
                 }
 
@@ -379,11 +372,10 @@ class BibliotecaDAO {
             }
         } catch (SQLException e) {
             if (e.getErrorCode() == 1451) {
-                System.out.println("No se puede eliminar el libro porque tiene préstamos asociados.");
+                System.out.println("No se puede eliminar el libro porque tiene préstamos registrados.");
             } else {
                 System.out.println("Error SQL al eliminar el libro: " + e.getMessage());
             }
-            System.out.println("Error SQL al eliminar el libro: " + e.getMessage());
         }
     }
 
@@ -416,7 +408,6 @@ class BibliotecaDAO {
             } else {
                 System.out.println("Error SQL al registrar el socio: " + e.getMessage());
             }
-            System.out.println("Error SQL al registrar el socio: " + e.getMessage());
         }
     }
 
