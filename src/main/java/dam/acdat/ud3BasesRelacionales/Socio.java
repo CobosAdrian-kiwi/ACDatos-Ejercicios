@@ -7,11 +7,11 @@ public class Socio {
     private String nombre;
     private String apellidos;
     private String email;
-    private long telefono;
+    private String telefono;
     private LocalDate fecha;
     private boolean activo;
 
-    public Socio(int id, String nombre, String apellidos, String email, long telefono, LocalDate fecha, boolean activo) {
+    public Socio(int id, String nombre, String apellidos, String email, String telefono, LocalDate fecha, boolean activo) {
         this.id = id;
         this.nombre = nombre;
         this.apellidos = apellidos;
@@ -53,11 +53,11 @@ public class Socio {
         this.email = email;
     }
 
-    public long getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(long telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 
