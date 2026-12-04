@@ -17,7 +17,7 @@ public class Producto {
     private String nombre;
 
     @Column(name = "precio")
-    private BigDecimal precio; // Cambiado a double para coincidir con el main
+    private BigDecimal precio;
 
     @Column(name = "stock")
     private int stock;
