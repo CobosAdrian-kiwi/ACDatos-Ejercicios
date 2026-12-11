@@ -41,12 +41,12 @@ public class Ejercicio1 {
         EntityManagerFactory emf = null;
         EntityManager em = null;
 
-        try{
-            emf = Persistence.createEntityManagerFactory("TiendaPU");
-            em = emf.createEntityManager();
-
-            Cliente cliente = new Cliente("12345678A", "kiwi", "cobos franco", "kiwi cobos franco", "kiwi@kiwimail.com", )
-        }
+//        try{
+//            emf = Persistence.createEntityManagerFactory("TiendaPU");
+//            em = emf.createEntityManager();
+//
+//            Cliente cliente = new Cliente("12345678A", "kiwi", "cobos franco", "kiwi cobos franco", "kiwi@kiwimail.com", );
+//        }
 
     }
 }
