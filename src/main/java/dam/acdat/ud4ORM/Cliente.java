@@ -47,7 +47,7 @@ public class Cliente {
     @Column (name = "id_cliente")
     private Integer id;
 
-    @Column(name = "nombre", nullable = false, unique = true, length = 9)
+    @Column(name = "dni", nullable = false, unique = true, length = 9)
     private String dni;
 
     @Column(name = "nombre", nullable = false, length = 100)
