@@ -9,6 +9,9 @@
         </provider>
         <class>dam.acdat.ud4ORM.Producto</class>
         <class>dam.acdat.ud4ORM.Cliente</class>
+        <class>dam.acdat.ud4ORM.Categoria</class>
+        <class>dam.acdat.ud4ORM.FichaTecnica</class>
+        <class>dam.acdat.ud4ORM.Proveedor</class>
         <properties>
             <!-- Configuración de la conexión -->
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
